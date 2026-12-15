@@ -58,6 +58,17 @@ test_that("bad values passed error or return NA", {
   expect_warning(ici_kt(x, y2), "have only a single unique value")
 })
 
+test_that("unsupported alternative and perspective values error", {
+  x = c(1, 2, 3, 4, 5)
+  y = c(1, 3, 2, 5, 4)
+  expect_error(ici_kt(x, y, alternative = "two-sided"), "'alternative' must be one of")
+  expect_error(ici_kt(x, y, perspective = "locla"), "'perspective' must be one of")
+
+  x_mat = cbind(s1 = x, s2 = y)
+  expect_error(ici_kendalltau(x_mat, alternative = "two-sided"), "'alternative' must be one of")
+  expect_error(ici_kendalltau(x_mat, perspective = "locla"), "'perspective' must be one of")
+})
+
 test_that("matrix kendall works", {
   x = sort(rnorm(100))
   y = x + 1
