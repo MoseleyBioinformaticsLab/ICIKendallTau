@@ -39,6 +39,19 @@ test_that("difference and reference match - short", {
   expect_equal(ici_kt(x, y, perspective = "global")[c(1, 2)], ICIKendallTau:::ici_kt_pairs(x, y, "global"))
 })
 
+test_that("large tie groups do not overflow", {
+  for (k in c(1023, 1024)) {
+    x = c(rep(1, k), 2)
+    y = seq_along(x)
+    expect_equal(ici_kt(x, y)[[2]], cor.test(x, y, method = "kendall", exact = FALSE)$p.value)
+  }
+
+  k = 50000
+  x = c(rep(1, k), 2, 3)
+  y = c(rep(1, k), 3, 2)
+  expect_equal(ici_kt(x, y)[[1]], (2 * k - 1) / (2 * k + 1))
+})
+
 test_that("bad values passed error or return NA", {
   x = sort(rnorm(100))
   y = rep(NA, 100)
