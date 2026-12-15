@@ -112,3 +112,18 @@ test_that("equal values return correlation of 1", {
   x_res = cor_fast(x, x)
   expect_equal(x_rho, x_res$rho)
 })
+
+test_that("number of complete cases is reported correctly", {
+  x = cbind(a = 1:4, b = c(1, 4, 2, 3), c = c(NA, NA, 1, 2))
+  x_cor_df = cor_fast(
+    x,
+    use = "pairwise.complete.obs",
+    return_matrix = FALSE
+  )$rho
+  cases_expected = mapply(
+    function(a, b) sum(complete.cases(x[, c(a, b)])),
+    x_cor_df$s1,
+    x_cor_df$s2
+  )
+  expect_equal(x_cor_df$n_values, cases_expected, ignore_attr = TRUE)
+})

@@ -1,7 +1,7 @@
 #' Fast correlation with test
-#' 
+#'
 #' Allows to run `cor.test` on a matrix of inputs.
-#' 
+#'
 #' @param x a numeric vector, matrix, or data frame.
 #' @param y NULL (default) or a vector.
 #' @param use an optional character string giving a method for computing correlations in the presence of missing values. This must be (an abbreviation of) one of the strings "everything", "all.obs", "complete.obs", or "pairwise.complete.obs".
@@ -10,44 +10,53 @@
 #' @param continuity should a continuity correction be applied
 #' @param include_only only run the correlations that include the members (as a vector) or combinations (as a list or data.frame)
 #' @param return_matrix should the matrices of values be returned, or a long data.frame
-#' 
-#' @details Although the interface is *mostly* identical to the built-in 
-#' [stats::cor.test()] method, there are some differences. 
-#'   
+#'
+#' @details Although the interface is *mostly* identical to the built-in
+#' [stats::cor.test()] method, there are some differences.
+#'
 #'  * if only `x` is provided as a matrix, the columns must be named.
 #'  * if providing both `x` and `y`, it is assumed they are both
 #'  single vectors.
-#'  * if `NA` values are present, this function does not error, but will either remove them 
+#'  * if `NA` values are present, this function does not error, but will either remove them
 #'  or return `NA`, depending on the option.
 #'  * "na.or.complete" is not a valid option for `use`.
 #'  * A named list with matrices or data.frame is returned, with the `rho`, `pvalue`, and number of non-`NA` values.
-#' 
+#'
 #' @return a list of matrices, rho, pvalue, or a data.frame.
 #' @export
-cor_fast = function(x, y = NULL, use = "everything", 
-                    method = "pearson", 
-                    alternative = "two.sided", 
-                    continuity = FALSE,
-                    include_only = NULL,
-                    return_matrix = TRUE)
-{
+cor_fast = function(
+  x,
+  y = NULL,
+  use = "everything",
+  method = "pearson",
+  alternative = "two.sided",
+  continuity = FALSE,
+  include_only = NULL,
+  return_matrix = TRUE
+) {
   do_log_memory = get("memory", envir = icikt_logger)
   use_arg = rlang::caller_arg(use)
   x_arg = rlang::caller_arg(x)
   y_arg = rlang::caller_arg(y)
-  
+
   # checking use
-  na_method = match.arg(use, c("all.obs", "complete.obs", "pairwise.complete.obs", 
-                               "everything", "na.or.complete"))
-  
+  na_method = match.arg(
+    use,
+    c(
+      "all.obs",
+      "complete.obs",
+      "pairwise.complete.obs",
+      "everything",
+      "na.or.complete"
+    )
+  )
+
   #message(na_method)
   # all of this top stuff can probably be wrapped in a function to parse
   # the logic, and can borrow some of the other new helpers.
   check_na_method(na_method)
 
-  x = check_x_y(x = x, y = y,
-            x_arg = x_arg, 
-            y_arg = y_arg)
+  x = check_x_y(x = x, y = y, x_arg = x_arg, y_arg = y_arg)
 
   na_vals = is.na(x)
   any_na = any(na_vals)
@@ -56,13 +65,15 @@ cor_fast = function(x, y = NULL, use = "everything",
 
   computation = check_furrr()
 
-  split_comparisons = setup_comparisons(colnames(x),
-                                        include_only = include_only,
-                                        diag_good = FALSE,
-                                        ncore = computation$ncore,
-                                        which = method,
-                                        include_arg = NULL)
-  
+  split_comparisons = setup_comparisons(
+    colnames(x),
+    include_only = include_only,
+    diag_good = FALSE,
+    ncore = computation$ncore,
+    which = method,
+    include_arg = NULL
+  )
+
   do_computation = TRUE
   if (na_method %in% c("everything", "all.obs")) {
     if (any_na) {
@@ -85,7 +96,7 @@ cor_fast = function(x, y = NULL, use = "everything",
   }
 
   if (!do_computation) {
-    split_cor = purrr::map(split_comparisons, \(in_split){
+    split_cor = purrr::map(split_comparisons, \(in_split) {
       in_split$rho = NA
       in_split$pvalue = NA
       in_split$n_values = NA
@@ -93,22 +104,29 @@ cor_fast = function(x, y = NULL, use = "everything",
     })
   }
 
-  
-  
   # we record how much time is actually spent doing ICI-Kt
   # itself, as some of the other operations will add a bit of time
-  # 
+  #
   if (do_computation) {
     t1 = Sys.time()
     # note here, this takes our list of comparisons, and then calls the do_split
     # function above on each of them.
-    split_cor = computation$split_fun(split_comparisons, cor_split, x, na_method, do_log_memory, method, alternative, continuity)
+    split_cor = computation$split_fun(
+      split_comparisons,
+      cor_split,
+      x,
+      na_method,
+      do_log_memory,
+      method,
+      alternative,
+      continuity
+    )
     t2 = Sys.time()
     t_diff = as.numeric(difftime(t2, t1, units = "secs"))
   } else {
     t_diff = 0
   }
-  
+
   all_cor = purrr::list_rbind(split_cor)
   if (return_matrix) {
     log_message("Generating the output matrix ...")
@@ -116,40 +134,46 @@ cor_fast = function(x, y = NULL, use = "everything",
     rownames(cor_matrix) = colnames(cor_matrix) = colnames(x)
     rho_matrix = cor_matrix
     pvalue_matrix = cor_matrix
-    
+
     one_way_index = cbind(all_cor$s1, all_cor$s2)
     back_way_index = cbind(all_cor$s2, all_cor$s1)
-    
+
     rho_matrix[one_way_index] = all_cor$rho
     rho_matrix[back_way_index] = all_cor$rho
-    
+
     pvalue_matrix[one_way_index] = all_cor$pvalue
     pvalue_matrix[back_way_index] = all_cor$pvalue
-    
+
     return(list(rho = rho_matrix, pvalue = pvalue_matrix, run_time = t_diff))
   } else {
     return(list(rho = all_cor, run_time = t_diff))
   }
-  
 }
 
-cor_split = function(do_comparisons, x, na_method, do_log_memory, method, alternative, continuity) {
+cor_split = function(
+  do_comparisons,
+  x,
+  na_method,
+  do_log_memory,
+  method,
+  alternative,
+  continuity
+) {
   #seq_range = seq(in_range[1], in_range[2])
   #print(seq_range)
   rho = vector("numeric", nrow(do_comparisons))
   pvalue = rho
   n_values = rho
-  
+
   for (irow in seq(1, nrow(do_comparisons))) {
     return_na = FALSE
     iloc = do_comparisons[irow, 1]
     jloc = do_comparisons[irow, 2]
-    
+
     tmp_x = x[, iloc]
     tmp_y = x[, jloc]
     pair_good = !is.na(tmp_x) & !is.na(tmp_y)
     if (na_method %in% "pairwise.complete.obs") {
-      
       if (sum(pair_good) < 3) {
         return_na = TRUE
       } else {
@@ -160,17 +184,19 @@ cor_split = function(do_comparisons, x, na_method, do_log_memory, method, altern
     } else if (na_method %in% c("everything", "all.obs")) {
       return_na = any(is.na(c(tmp_x, tmp_y)))
     }
-    
+
     if (return_na) {
       rho[irow] = as.double(NA)
       pvalue[irow] = as.double(NA)
-      n_values = sum(pair_good)
-      
+      n_values[irow] = sum(pair_good)
     } else {
-      cor_res = stats::cor.test(tmp_x, tmp_y,
-                                alternative = alternative,
-                                method = method,
-                                continuity = continuity)
+      cor_res = stats::cor.test(
+        tmp_x,
+        tmp_y,
+        alternative = alternative,
+        method = method,
+        continuity = continuity
+      )
       rho[irow] = cor_res[["estimate"]][[1]]
       pvalue[irow] = cor_res[["p.value"]]
       n_values[irow] = sum(pair_good)
@@ -178,7 +204,6 @@ cor_split = function(do_comparisons, x, na_method, do_log_memory, method, altern
     if (do_log_memory && ((irow %% 100) == 0)) {
       log_memory()
     }
-    
   }
   do_comparisons$rho = rho
   do_comparisons$pvalue = pvalue
