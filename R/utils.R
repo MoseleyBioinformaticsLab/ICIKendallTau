@@ -25,7 +25,7 @@ setup_missing_matrix = function(data_matrix, global_na) {
   return(exclude_loc)
 }
 
-check_if_colnames_null = function(
+check_if_colnames_null_orunique = function(
   data_matrix,
   arg = rlang::caller_arg(data_matrix),
   call = rlang::caller_env()
@@ -38,6 +38,20 @@ check_if_colnames_null = function(
                   {colnames(data_matrix)}'
       ),
       call = call
+    )
+  }
+
+  n_unique_colnames = length(unique(colnames(data_matrix)))
+  n_colnames = length(colnames(data_matrix))
+
+  if (n_unique_colnames != n_colnames) {
+    cli::cli_abort(
+      message = c(
+        'Colnames of {.arg {arg}} must be unique.',
+        'x' = 'Currently, {.code length(unique(colnames({arg}))} returns \\
+                  {n_unique_colnames}, and {.code length(colnames{arg})} returns \\
+                  {n_colnames}.'
+      )
     )
   }
 }
@@ -145,7 +159,7 @@ check_x_y = function(
   }
 
   if (!is.null(dim_x)) {
-    check_if_colnames_null(x, x_arg, x_call)
+    check_if_colnames_null_orunique(x, x_arg, x_call)
   }
   x = transform_to_matrix(x, x_arg, x_call)
   check_if_numeric(x, x_arg, x_call)
@@ -166,7 +180,7 @@ check_x_y = function(
     check_if_numeric(y, y_arg, x_call)
 
     x = cbind(x, y)
-    colnames(x) = make.names(c(x_arg, y_arg))
+    colnames(x) = make.names(c(x_arg, y_arg), unique = TRUE)
   }
   x
 }
