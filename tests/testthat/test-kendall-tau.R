@@ -31,6 +31,15 @@ test_that("basic kendall-tau matches base R", {
   expect_equal(ici_kt(x, y, perspective = "global")[[4]], 0.8)
 })
 
+test_that("discordant pair counts beyond the integer range are correct", {
+  for (n in c(65536, 65537)) {
+    x = seq_len(n)
+    expect_equal(ici_kt(x, rev(x))[[1]], -1)
+    expect_equal(ici_kt(x, x)[[1]], 1)
+    expect_equal(ICIKendallTau:::kendall_discordant(x, rev(x)), choose(n, 2))
+  }
+})
+
 test_that("difference and reference match - short", {
   x = sort(rnorm(100))
   y = x + 1
