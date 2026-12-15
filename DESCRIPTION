@@ -1,6 +1,6 @@
 Package: ICIKendallTau
 Title: Calculates information-content-informed Kendall-tau
-Version: 1.2.24
+Version: 1.2.25
 Authors@R: c(
     person(
       given = c("Robert", "M"), 
@@ -21,7 +21,6 @@ LazyData: true
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 LinkingTo: Rcpp
 Imports: Rcpp, 
          purrr, 
@@ -48,3 +47,4 @@ BugReports:
         https://github.com/moseleybioinformaticslab/ICIKendallTau/issues
 Config/testthat/edition: 3
 Depends: R (>= 3.5)
+Config/roxygen2/version: 8.1.0

@@ -22,4 +22,7 @@ The data.frame contains three columns:
 \item s2: the second entry of comparison
 \item cor: the correlation value
 }
+
+Do not use the names "index" or "ind" in your matrix, or the generated
+data.frame may be incorrect.
 }

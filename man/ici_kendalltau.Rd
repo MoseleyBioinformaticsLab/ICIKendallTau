@@ -72,7 +72,7 @@ first.
 # not run
 set.seed(1234)
 s1 = sort(rnorm(1000, mean = 100, sd = 10))
-s2 = s1 + 10 
+s2 = s1 + 10
 
 matrix_1 = cbind(s1, s2)
 

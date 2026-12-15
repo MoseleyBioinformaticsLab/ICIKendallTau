@@ -94,6 +94,48 @@ check_if_numeric = function(
   }
 }
 
+check_matrix_or_df_dimnames = function(
+  in_matrix,
+  names_to_check = c("index", "ind"),
+  in_arg = in_arg,
+  call = rlang::caller_env()
+) {
+  for (iname in names_to_check) {
+    if (iname %in% colnames(in_matrix)) {
+      cli::cli_abort(
+        message = c(
+          'x' = "{.arg {in_arg}} can't have the column name '{iname}'."
+        ),
+        call = call
+      )
+    }
+    if (iname %in% rownames(in_matrix)) {
+      cli::cli_abort(
+        message = c(
+          'x' = "{.arg {in_arg}} can't contain the row name '{iname}'."
+        ),
+        call = call
+      )
+    }
+  }
+}
+
+check_is_missing_names = function(
+  in_df,
+  has_to_have = c("s1", "s2", "cor"),
+  df_arg = df_arg,
+  call = rlang::caller_env()
+) {
+  colnames_df = colnames(in_df)
+  missing_have = has_to_have[!(has_to_have %in% colnames_df)]
+
+  if (length(missing_have) > 0) {
+    cli::cli_abort(
+      message = c('x' = "{.arg {df_arg}} is missing columns '{missing_have}'.")
+    )
+  }
+}
+
 transform_to_matrix = function(
   data_matrix,
   arg = rlang::caller_arg(data_matrix),
