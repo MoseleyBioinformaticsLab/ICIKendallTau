@@ -67,7 +67,7 @@ IntegerVector which_notzero(IntegerVector x){
 }
 
 // [[Rcpp::export]]
-int kendall_discordant(IntegerVector x, IntegerVector y){
+double kendall_discordant(IntegerVector x, IntegerVector y){
   double sup = 1 + max(y);
   
   IntegerVector arr(sup, 0);
@@ -75,7 +75,7 @@ int kendall_discordant(IntegerVector x, IntegerVector y){
   double k = 0;
   int n = x.size();
   int idx = 0;
-  int dis = 0;
+  double dis = 0;
   
   while (i < n){
     while ((k < n) && (x[i] == x[k])) {
