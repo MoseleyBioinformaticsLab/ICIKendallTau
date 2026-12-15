@@ -69,6 +69,14 @@ test_that("matrix kendall works", {
   expect_equal(ici_kt(x, y, "global")[[1]], matrix_cor$raw[2, 1])
 })
 
+test_that("missing values rank below observations at any scale", {
+  x = c(NA, 1, 2, NA, 3, 4, NA)
+  y = c(NA, 2, 1, 3, 4, 6, 5)
+  for (perspective in c("local", "global")) {
+    expect_equal(ici_kt(x * 1e16, y, perspective = perspective), ici_kt(x, y, perspective = perspective))
+  }
+})
+
 test_that("large kendall returns correct", {
   set.seed(1234)
   x = rnorm(50000)
