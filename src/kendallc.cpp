@@ -168,6 +168,12 @@ NumericVector ici_kt(NumericVector x, NumericVector y, String perspective = "loc
   if (x.length() != y.length()) {
     stop("'X' and 'Y' are not the same length!");
   }
+  if ((perspective != "local") && (perspective != "global")) {
+    stop("'perspective' must be one of 'local' or 'global'!");
+  }
+  if ((alternative != "two.sided") && (alternative != "less") && (alternative != "greater")) {
+    stop("'alternative' must be one of 'two.sided', 'less' or 'greater'!");
+  }
   NumericVector k_res(4);
   k_res.names() = CharacterVector({"tau", "pvalue", "tau_max", "completeness"});
   
