@@ -43,6 +43,15 @@ test_left_censorship = function(
   if (is.null(sample_classes)) {
     sample_classes = rep("A", ncol(data_matrix))
   }
+  data_arg = rlang::caller_arg(data_matrix)
+  sc_arg = rlang::caller_arg(sample_classes)
+
+  check_if_sampleclasses_match_columns(
+    data_matrix,
+    sample_classes,
+    data_arg,
+    sc_arg
+  )
 
   split_indices = split(seq_len(ncol(data_matrix)), sample_classes)
   missing_loc = setup_missing_matrix(data_matrix, global_na)

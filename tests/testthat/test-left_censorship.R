@@ -74,3 +74,18 @@ test_that("test_left_censorship works", {
     n_low / n_miss
   )
 })
+
+test_that("test_left_censorship dies when sample groups aren't correct", {
+  m = cbind(a = c(0, 1, 4), b = 1:3, c = 3:1, d = 2:4)
+  short = c("A", "B")
+  expect_error(
+    test_left_censorship(m, sample_classes = short),
+    "Number of sample class labels of"
+  )
+
+  long = c(rep("A", 3), rep("B", 3))
+  expect_error(
+    test_left_censorship(m, sample_classes = long),
+    "Number of sample class labels of"
+  )
+})

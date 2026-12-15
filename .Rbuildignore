@@ -1,3 +1,5 @@
+^renv$
+^renv\.lock$
 ^large_test$
 ^.*\.Rproj$
 ^\.Rproj\.user$
