@@ -67,15 +67,15 @@ IntegerVector which_notzero(IntegerVector x){
 }
 
 // [[Rcpp::export]]
-int kendall_discordant(IntegerVector x, IntegerVector y){
+int64_t kendall_discordant(IntegerVector x, IntegerVector y){
   double sup = 1 + max(y);
   
   IntegerVector arr(sup, 0);
   double i = 0;
   double k = 0;
-  int n = x.size();
-  int idx = 0;
-  int dis = 0;
+  int64_t n = x.size();
+  int64_t idx = 0;
+  int64_t dis = 0;
   
   while (i < n){
     while ((k < n) && (x[i] == x[k])) {
@@ -105,7 +105,7 @@ NumericVector count_rank_tie(IntegerVector ranks){
   LogicalVector dup_ranks(ranks.size());
   dup_ranks = duplicated(ranks);
   IntegerVector ranks2 = ranks[dup_ranks];
-  IntegerVector number_tied;
+  NumericVector number_tied;
   number_tied = table(ranks2) + 1;
   
   NumericVector counts(3);
@@ -261,7 +261,7 @@ NumericVector ici_kt(NumericVector x, NumericVector y, String perspective = "loc
   IntegerVector obs = compare_both(x4, y4);
   //return obs;
   int64_t sum_obs = sum(obs);
-  IntegerVector cnt = diff(which_notzero(obs));
+  NumericVector cnt = wrap(diff(which_notzero(obs)));
   int64_t dis = kendall_discordant(x4, y4);
   
   long double ntie = sum((cnt * (cnt - 1)) / 2);
