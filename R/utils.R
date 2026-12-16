@@ -251,19 +251,19 @@ check_x_y_match_length = function(
     )
   }
   x_class = class(x)
-  if (!inherits(x, c("numeric", "double", "integer"))) {
+  if (!inherits(x, c("numeric", "double", "integer", "logical"))) {
     cli::cli_abort(
       message = c(
-        "{.arg {x_arg}} must be either 'numeric', 'double', or 'integer'.",
+        "{.arg {x_arg}} must be either 'numeric', 'double', 'integer' or 'logical'.",
         'x' = "{.code class({x_arg})} currently returns the type '{x_class}'."
       )
     )
   }
   y_class = class(y)
-  if (!inherits(y, c("numeric", "double", "integer"))) {
+  if (!inherits(y, c("numeric", "double", "integer", "logical"))) {
     cli::cli_abort(
       message = c(
-        "{.arg {y_arg}} must be either 'numeric', 'double', or 'integer'.",
+        "{.arg {y_arg}} must be either 'numeric', 'double', 'integer' or 'logical'.",
         'x' = "{.code class({y_arg})} currently returns the type '{y_class}'."
       )
     )
@@ -278,6 +278,25 @@ check_x_y_match_length = function(
         "Lengths of {.arg {x_arg}} and {.arg {y_arg}} don't match!",
         'x' = "{.code length({x_arg})} = {len_x} and {.code length({y_arg})} = {len_y}."
       )
+    )
+  }
+}
+
+
+check_valid_parameter = function(
+  in_parameter,
+  in_arg,
+  valid_parameter,
+  parameter_name,
+  call_env = rlang::caller_env()
+) {
+  if (!(in_parameter %in% valid_parameter)) {
+    cli::cli_abort(
+      message = c(
+        "{.val {in_parameter}} is not a valid value for the parameter {.arg {parameter_name}}.",
+        'x' = "Valid values for '{parameter_name}' are {.val {valid_parameter}}."
+      ),
+      call = call_env
     )
   }
 }

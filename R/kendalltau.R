@@ -48,6 +48,38 @@ ici_kt = function(
 
   check_x_y_match_length(x, y, x_arg, y_arg)
 
+  # check the perspective provided
+  check_valid_parameter(
+    perspective,
+    perspective_arg,
+    c("global", "local"),
+    "perspective"
+  )
+
+  # check the alternative provided
+  check_valid_parameter(
+    alternative,
+    alternative_arg,
+    c("two.sided", "less", "greater"),
+    "alternative"
+  )
+
+  # check the continuity parameter
+  check_valid_parameter(
+    continuity,
+    continuity_arg,
+    c(TRUE, FALSE),
+    "continuity"
+  )
+
+  # check the output parameter
+  check_valid_parameter(
+    output,
+    output_arg,
+    c("simple", "complex"),
+    "output"
+  )
+
   ici_res = ici_kt_internal(
     x,
     y,
@@ -383,7 +415,7 @@ ici_split = function(
   for (irow in seq_len(nrow(do_comparisons))) {
     iloc = do_comparisons[irow, 1]
     jloc = do_comparisons[irow, 2]
-    ici_res = ici_kt(
+    ici_res = ici_kt_internal(
       exclude_data[, iloc],
       exclude_data[, jloc],
       perspective = perspective,
@@ -436,7 +468,7 @@ kt_split = function(do_comparisons, x, na_method, do_log_memory) {
       tau[irow] = as.double(NA)
       pvalue[irow] = as.double(NA)
     } else {
-      ici_res = ici_kt(tmp_x, tmp_y)
+      ici_res = ici_kt_internal(tmp_x, tmp_y)
       tau[irow] = ici_res["tau"]
       pvalue[irow] = ici_res["pvalue"]
     }
@@ -776,7 +808,7 @@ check_icikt_timing = function(
   for (irow in seq_len(nrow(tmp_pairwise))) {
     iloc = tmp_pairwise[irow, 1]
     jloc = tmp_pairwise[irow, 2]
-    tmp_val = ici_kt(
+    tmp_val = ici_kt_internal(
       exclude_data[, iloc],
       exclude_data[, jloc],
       perspective = perspective

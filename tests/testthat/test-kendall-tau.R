@@ -116,7 +116,7 @@ test_that("bad values passed error or return NA", {
   expect_equal(ici_kt(x, y), result)
 
   y = x[1:99]
-  expect_error(ici_kt(x, y), "not the same length")
+  expect_error(ici_kt(x, y), "Lengths of `x` and `y` don't match")
 
   expect_warning(ici_kt(x[2], y[2]), "vectors only have a single value")
   y2 = rep(1, 100)
@@ -388,4 +388,26 @@ test_that("check timing works", {
   expect_equal(small_check$value[1], 5)
   expect_equal(small_check$value[2], 780)
   expect_lt(small_check$value[7], 0.05)
+})
+
+test_that("incorrect parameters cause errors", {
+  x = rnorm(20)
+  y = rev(x)
+
+  expect_error(
+    ici_kt(x, y, perspective = "loclal"),
+    "is not a valid value for the parameter"
+  )
+  expect_error(
+    ici_kt(x, y, alternative = "two-sided"),
+    "is not a valid value for the parameter"
+  )
+  expect_error(
+    ici_kt(x, y, continuity = "none"),
+    "is not a valid value for the parameter"
+  )
+  expect_error(
+    ici_kt(x, y, output = "test"),
+    "is not a valid value for the parameter"
+  )
 })
