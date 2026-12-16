@@ -56,7 +56,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // kendall_discordant
-double kendall_discordant(IntegerVector x, IntegerVector y);
+int64_t kendall_discordant(IntegerVector x, IntegerVector y);
 RcppExport SEXP _ICIKendallTau_kendall_discordant(SEXP xSEXP, SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
