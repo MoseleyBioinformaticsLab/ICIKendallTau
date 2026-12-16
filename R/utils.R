@@ -226,3 +226,58 @@ check_x_y = function(
   }
   x
 }
+
+check_x_y_match_length = function(
+  x,
+  y,
+  x_arg,
+  y_arg,
+  x_call = rlang::caller_env()
+) {
+  if (inherits(x, "matrix")) {
+    cli::cli_abort(
+      message = c(
+        'x' = '{.arg {x_arg}} must be a vector, not a matrix!'
+      ),
+      call = x_call
+    )
+  }
+  if (inherits(y, "matrix")) {
+    cli::cli_abort(
+      message = c(
+        'x' = '{.arg {y_arg}} must be a vector, not a matrix!'
+      ),
+      call = x_call
+    )
+  }
+  x_class = class(x)
+  if (!inherits(x, c("numeric", "double", "integer"))) {
+    cli::cli_abort(
+      message = c(
+        "{.arg {x_arg}} must be either 'numeric', 'double', or 'integer'.",
+        'x' = "{.code class({x_arg})} currently returns the type '{x_class}'."
+      )
+    )
+  }
+  y_class = class(y)
+  if (!inherits(y, c("numeric", "double", "integer"))) {
+    cli::cli_abort(
+      message = c(
+        "{.arg {y_arg}} must be either 'numeric', 'double', or 'integer'.",
+        'x' = "{.code class({y_arg})} currently returns the type '{y_class}'."
+      )
+    )
+  }
+
+  len_x = length(x)
+  len_y = length(y)
+
+  if (len_x != len_y) {
+    cli::cli_abort(
+      message = c(
+        "Lengths of {.arg {x_arg}} and {.arg {y_arg}} don't match!",
+        'x' = "{.code length({x_arg})} = {len_x} and {.code length({y_arg})} = {len_y}."
+      )
+    )
+  }
+}

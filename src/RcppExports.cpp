@@ -78,9 +78,9 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
-// ici_kt
-NumericVector ici_kt(NumericVector x, NumericVector y, String perspective, String alternative, bool continuity, String output);
-RcppExport SEXP _ICIKendallTau_ici_kt(SEXP xSEXP, SEXP ySEXP, SEXP perspectiveSEXP, SEXP alternativeSEXP, SEXP continuitySEXP, SEXP outputSEXP) {
+// ici_kt_internal
+NumericVector ici_kt_internal(NumericVector x, NumericVector y, String perspective, String alternative, bool continuity, String output);
+RcppExport SEXP _ICIKendallTau_ici_kt_internal(SEXP xSEXP, SEXP ySEXP, SEXP perspectiveSEXP, SEXP alternativeSEXP, SEXP continuitySEXP, SEXP outputSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -90,7 +90,7 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< String >::type alternative(alternativeSEXP);
     Rcpp::traits::input_parameter< bool >::type continuity(continuitySEXP);
     Rcpp::traits::input_parameter< String >::type output(outputSEXP);
-    rcpp_result_gen = Rcpp::wrap(ici_kt(x, y, perspective, alternative, continuity, output));
+    rcpp_result_gen = Rcpp::wrap(ici_kt_internal(x, y, perspective, alternative, continuity, output));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -117,7 +117,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_ICIKendallTau_which_notzero", (DL_FUNC) &_ICIKendallTau_which_notzero, 1},
     {"_ICIKendallTau_kendall_discordant", (DL_FUNC) &_ICIKendallTau_kendall_discordant, 2},
     {"_ICIKendallTau_count_rank_tie", (DL_FUNC) &_ICIKendallTau_count_rank_tie, 1},
-    {"_ICIKendallTau_ici_kt", (DL_FUNC) &_ICIKendallTau_ici_kt, 6},
+    {"_ICIKendallTau_ici_kt_internal", (DL_FUNC) &_ICIKendallTau_ici_kt_internal, 6},
     {"_ICIKendallTau_ici_kt_pairs", (DL_FUNC) &_ICIKendallTau_ici_kt_pairs, 5},
     {NULL, NULL, 0}
 };

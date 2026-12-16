@@ -25,42 +25,8 @@ count_rank_tie <- function(ranks) {
     .Call('_ICIKendallTau_count_rank_tie', PACKAGE = 'ICIKendallTau', ranks)
 }
 
-#' Calculates ici-kendall-tau
-#' 
-#' Calculates kendall-tau, with consideration of missingness providing information.
-#' Uses the calculation of tau-b.
-#' 
-#' @param x numeric vector
-#' @param y numeric vector
-#' @param perspective should we consider the "local" or "global" perspective?
-#' @param alternative what is the alternative for the p-value test?
-#' @param continuity logical: if true, a continuity correction is applied to the p-value
-#' @param output used to control reporting of values for debugging
-#' 
-#' @details Calculates the information-content-informed Kendall-tau correlation measure.
-#'   This correlation is based on concordant and discordant ranked pairs, like Kendall-tau,
-#'   but also includes missing values (as NA). Missing values are assumed to be *primarily* due
-#'   to lack of detection due to instrumental sensitivity, and therefore encode *some* information.
-#'   
-#'   For more details see the ICI-Kendall-tau vignette:
-#'   
-#'   \code{browseVignettes("ICIKendallTau")}
-#' 
-#' @examples 
-#' x = sort(rnorm(100))
-#' y = x + 1
-#' y2 = y
-#' y2[1:10] = NA
-#' ici_kt(x, y)
-#' ici_kt(x, y2, "global")
-#' ici_kt(x, y2)
-#' 
-#' @importFrom Rcpp sourceCpp
-#' @export
-#' @useDynLib ICIKendallTau
-#' @return kendall tau correlation, p-value, max-correlation, completeness
-ici_kt <- function(x, y, perspective = "local", alternative = "two.sided", continuity = FALSE, output = "simple") {
-    .Call('_ICIKendallTau_ici_kt', PACKAGE = 'ICIKendallTau', x, y, perspective, alternative, continuity, output)
+ici_kt_internal <- function(x, y, perspective = "local", alternative = "two.sided", continuity = FALSE, output = "simple") {
+    .Call('_ICIKendallTau_ici_kt_internal', PACKAGE = 'ICIKendallTau', x, y, perspective, alternative, continuity, output)
 }
 
 ici_kt_pairs <- function(x, y, perspective = "local", alternative = "two.sided", output = "simple") {

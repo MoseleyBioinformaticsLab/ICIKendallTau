@@ -1,3 +1,65 @@
+#' Calculates ici-kendall-tau
+#'
+#' Calculates kendall-tau, with consideration of missingness providing information.
+#' Uses the calculation of tau-b.
+#'
+#' @param x numeric vector
+#' @param y numeric vector
+#' @param perspective should we consider the "local" or "global" perspective?
+#' @param alternative what is the alternative for the p-value test?
+#' @param continuity logical: if true, a continuity correction is applied to the p-value
+#' @param output used to control reporting of values for debugging
+#'
+#' @details Calculates the information-content-informed Kendall-tau correlation measure.
+#'   This correlation is based on concordant and discordant ranked pairs, like Kendall-tau,
+#'   but also includes missing values (as NA). Missing values are assumed to be *primarily* due
+#'   to lack of detection due to instrumental sensitivity, and therefore encode *some* information.
+#'
+#'   For more details see the ICI-Kendall-tau vignette:
+#'
+#'   \code{browseVignettes("ICIKendallTau")}
+#'
+#' @examples
+#' x = sort(rnorm(100))
+#' y = x + 1
+#' y2 = y
+#' y2[1:10] = NA
+#' ici_kt(x, y)
+#' ici_kt(x, y2, "global")
+#' ici_kt(x, y2)
+#'
+#' @importFrom Rcpp sourceCpp
+#' @export
+#' @return kendall tau correlation, p-value, max-correlation, completeness
+ici_kt = function(
+  x,
+  y,
+  perspective = "local",
+  alternative = "two.sided",
+  continuity = FALSE,
+  output = "simple"
+) {
+  x_arg = rlang::caller_arg(x)
+  y_arg = rlang::caller_arg(y)
+  perspective_arg = rlang::caller_arg(perspective)
+  alternative_arg = rlang::caller_arg(alternative)
+  continuity_arg = rlang::caller_arg(continuity)
+  output_arg = rlang::caller_arg(output)
+
+  check_x_y_match_length(x, y, x_arg, y_arg)
+
+  ici_res = ici_kt_internal(
+    x,
+    y,
+    perspective = perspective,
+    alternative = alternative,
+    continuity = continuity,
+    output = output
+  )
+
+  return(ici_res)
+}
+
 #' Information-content-informed kendall tau
 #'
 #' Given a data-matrix, computes the information-theoretic Kendall-tau-b between
