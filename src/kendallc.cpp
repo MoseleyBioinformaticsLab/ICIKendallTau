@@ -347,7 +347,7 @@ NumericVector ici_kt_pairs(NumericVector x, NumericVector y, String perspective 
   double sum_y_ties = 0;
   //double sum_tied_x = 0;
   //double sum_tied_y = 0;
-  double sum_tied_x_na = 0;
+  //double sum_tied_x_na = 0;
   //double sum_tied_y_na = 0;
   double sum_all_na = 0;
   double k_numerator;
