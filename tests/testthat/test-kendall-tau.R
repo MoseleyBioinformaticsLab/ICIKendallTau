@@ -298,6 +298,22 @@ test_that("kt_fast works properly", {
 
   df_out = kt_fast(x, return_matrix = FALSE)
   expect_equal(df_out$tau[4, "tau"], fast_vals$tau["s2", "s3"])
+
+  x = 1:6
+  y = c(1, 3, 2, 4, 5, 6)
+
+  check_fast_2_ici = function(x, y, alt, cont) {
+    fast_ver = kt_fast(x, y, alternative = alt, continuity = cont)$pvalue[1, 2]
+    ici_ver = ici_kt(x, y, alternative = alt, continuity = cont)[["pvalue"]]
+    expect_equal(fast_ver, ici_ver)
+  }
+
+  check_fast_2_ici(x, y, "two.sided", TRUE)
+  check_fast_2_ici(x, y, "two.sided", FALSE)
+  check_fast_2_ici(x, y, "less", TRUE)
+  check_fast_2_ici(x, y, "less", FALSE)
+  check_fast_2_ici(x, y, "greater", TRUE)
+  check_fast_2_ici(x, y, "greater", FALSE)
 })
 
 test_that("kt_fast warnings and errors come up", {

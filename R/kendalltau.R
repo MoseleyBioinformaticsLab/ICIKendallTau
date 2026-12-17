@@ -492,7 +492,14 @@ ici_split = function(
   do_comparisons
 }
 
-kt_split = function(do_comparisons, x, na_method, do_log_memory) {
+kt_split = function(
+  do_comparisons,
+  x,
+  na_method,
+  alternative,
+  continuity,
+  do_log_memory
+) {
   #seq_range = seq(in_range[1], in_range[2])
   #print(seq_range)
   tau = vector("numeric", nrow(do_comparisons))
@@ -522,7 +529,12 @@ kt_split = function(do_comparisons, x, na_method, do_log_memory) {
       tau[irow] = as.double(NA)
       pvalue[irow] = as.double(NA)
     } else {
-      ici_res = ici_kt_internal(tmp_x, tmp_y)
+      ici_res = ici_kt_internal(
+        tmp_x,
+        tmp_y,
+        alternative = alternative,
+        continuity = continuity
+      )
       tau[irow] = ici_res["tau"]
       pvalue[irow] = ici_res["pvalue"]
     }
@@ -742,6 +754,8 @@ kt_fast = function(
       kt_split,
       x,
       use,
+      alternative,
+      continuity,
       do_log_memory
     )
     t2 = Sys.time()
