@@ -38,25 +38,55 @@ cor_fast = function(
   use_arg = rlang::caller_arg(use)
   x_arg = rlang::caller_arg(x)
   y_arg = rlang::caller_arg(y)
+  method_arg = rlang::caller_arg(method)
+  alternative_arg = rlang::caller_arg(alternative)
+  continuity_arg = rlang::caller_arg(continuity)
+  include_only_arg = rlang::caller_arg(include_only)
+  return_matrix_arg = rlang::caller_arg(return_matrix)
 
-  # checking use
-  na_method = match.arg(
+  x = check_x_y(x = x, y = y, x_arg = x_arg, y_arg = y_arg)
+
+  check_valid_parameter(
     use,
+    use_arg,
     c(
       "all.obs",
       "complete.obs",
       "pairwise.complete.obs",
-      "everything",
-      "na.or.complete"
-    )
+      "everything"
+    ),
+    "use"
   )
 
-  #message(na_method)
-  # all of this top stuff can probably be wrapped in a function to parse
-  # the logic, and can borrow some of the other new helpers.
-  check_na_method(na_method)
+  check_valid_parameter(
+    method,
+    method_arg,
+    c("pearson", "spearman", "kendall"),
+    "method"
+  )
 
-  x = check_x_y(x = x, y = y, x_arg = x_arg, y_arg = y_arg)
+  # check the alternative provided
+  check_valid_parameter(
+    alternative,
+    alternative_arg,
+    c("two.sided", "less", "greater"),
+    "alternative"
+  )
+
+  # check the continuity parameter
+  check_valid_parameter(
+    continuity,
+    continuity_arg,
+    c(TRUE, FALSE),
+    "continuity"
+  )
+
+  check_valid_parameter(
+    return_matrix,
+    return_matrix_arg,
+    c(TRUE, FALSE),
+    "return_matrix"
+  )
 
   na_vals = is.na(x)
   any_na = any(na_vals)
@@ -75,13 +105,13 @@ cor_fast = function(
   )
 
   do_computation = TRUE
-  if (na_method %in% c("everything", "all.obs")) {
+  if (use %in% c("everything", "all.obs")) {
     if (any_na) {
       do_computation = FALSE
     }
   }
 
-  if (na_method %in% c("complete.obs")) {
+  if (use %in% c("complete.obs")) {
     if (sum_nona == 0) {
       do_computation = FALSE
     } else {
@@ -89,7 +119,7 @@ cor_fast = function(
     }
   }
 
-  if (na_method %in% c("pariwise.complete.obs")) {
+  if (use %in% c("pariwise.complete.obs")) {
     if (sum_nona == 0) {
       do_computation = FALSE
     }
@@ -115,7 +145,7 @@ cor_fast = function(
       split_comparisons,
       cor_split,
       x,
-      na_method,
+      use,
       do_log_memory,
       method,
       alternative,

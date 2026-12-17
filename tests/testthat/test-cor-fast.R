@@ -28,7 +28,10 @@ test_that("cor_fast warnings and errors come up", {
   x = matrix(rnorm(400), nrow = 100, ncol = 4)
   colnames(x) = paste0("s", seq(1, ncol(x)))
 
-  expect_error(cor_fast(x, use = "na.or.complete"), "is not a supported")
+  expect_error(
+    cor_fast(x, use = "na.or.complete"),
+    "is not a valid value for the parameter"
+  )
 
   colnames(x) = NULL
   expect_error(cor_fast(x), 'Colnames of `x` must be be specified.')
@@ -63,13 +66,13 @@ test_that("na values are handled correctly by cor_fast", {
     x[, 1],
     x[, 2],
     method = "pearson",
-    use = "complete"
+    use = "complete.obs"
   )
   cor_fast_complete = cor_fast(
     x = x[, 1],
     y = x[, 2],
     method = "pearson",
-    use = "complete",
+    use = "complete.obs",
     return_matrix = FALSE
   )
   expect_equal(
@@ -126,4 +129,26 @@ test_that("number of complete cases is reported correctly", {
     x_cor_df$s2
   )
   expect_equal(x_cor_df$n_values, cases_expected, ignore_attr = TRUE)
+})
+
+test_that("incorrect parameters cause errors", {
+  x = rnorm(20)
+  y = rev(x)
+
+  expect_error(
+    cor_fast(x, y, use = "na.or.complete"),
+    "is not a valid value for the parameter"
+  )
+  expect_error(
+    cor_fast(x, y, alternative = "two-sided"),
+    "is not a valid value for the parameter"
+  )
+  expect_error(
+    cor_fast(x, y, continuity = "none"),
+    "is not a valid value for the parameter"
+  )
+  expect_error(
+    cor_fast(x, y, method = "none"),
+    "is not a valid value for the parameter"
+  )
 })

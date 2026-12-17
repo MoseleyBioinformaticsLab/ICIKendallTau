@@ -305,7 +305,7 @@ test_that("kt_fast warnings and errors come up", {
   x = matrix(rnorm(400), nrow = 100, ncol = 4)
   colnames(x) = paste0("s", seq(1, ncol(x)))
 
-  expect_error(kt_fast(x, use = "na.or.complete"), "is not a supported")
+  expect_error(kt_fast(x, use = "na.or.complete"), "is not a valid value")
 
   colnames(x) = NULL
   expect_error(kt_fast(x), 'Colnames of `x` must be be specified.')
@@ -408,6 +408,25 @@ test_that("incorrect parameters cause errors", {
   )
   expect_error(
     ici_kt(x, y, output = "test"),
+    "is not a valid value for the parameter"
+  )
+
+  x = rnorm(20) |> matrix(nrow = 10, ncol = 2)
+  colnames(x) = c("s1", "s2")
+  expect_error(
+    ici_kendalltau(x, perspective = "loclal"),
+    "is not a valid value for the parameter"
+  )
+  expect_error(
+    ici_kendalltau(x, alternative = "two-sided"),
+    "is not a valid value for the parameter"
+  )
+  expect_error(
+    ici_kendalltau(x, continuity = "none"),
+    "is not a valid value for the parameter"
+  )
+  expect_error(
+    ici_kendalltau(x, scale_max = "test"),
     "is not a valid value for the parameter"
   )
 })

@@ -199,15 +199,69 @@ ici_kendalltau = function(
   check_timing = FALSE,
   return_matrix = TRUE
 ) {
-  arg = rlang::caller_arg(data_matrix)
+  data_arg = rlang::caller_arg(data_matrix)
   include_arg = rlang::caller_arg(include_only)
   diag_arg = rlang::caller_arg(diag_good)
+  global_na_arg = rlang::caller_arg(global_na)
+  perspective_arg = rlang::caller_arg(perspective)
+  scale_max_arg = rlang::caller_arg(scale_max)
+  include_only_arg = rlang::caller_arg(include_only)
+  alternative_arg = rlang::caller_arg(alternative)
+  continuity_arg = rlang::caller_arg(continuity)
+  check_timing_arg = rlang::caller_arg(check_timing)
+  return_matrix_arg = rlang::caller_arg(return_matrix)
 
   do_log_memory = get("memory", envir = icikt_logger)
 
-  check_if_colnames_null_orunique(data_matrix, arg = arg)
-  data_matrix = transform_to_matrix(data_matrix, arg = arg)
-  check_if_numeric(data_matrix, arg = arg)
+  check_if_colnames_null_orunique(data_matrix, arg = data_arg)
+  data_matrix = transform_to_matrix(data_matrix, arg = data_arg)
+  check_if_numeric(data_matrix, arg = data_arg)
+
+  # run checks on parameters
+  # check the perspective provided
+  check_valid_parameter(
+    perspective,
+    perspective_arg,
+    c("global", "local"),
+    "perspective"
+  )
+
+  check_valid_parameter(
+    scale_max,
+    scale_max_arg,
+    c(TRUE, FALSE),
+    "scale_max"
+  )
+
+  # check the alternative provided
+  check_valid_parameter(
+    alternative,
+    alternative_arg,
+    c("two.sided", "less", "greater"),
+    "alternative"
+  )
+
+  # check the continuity parameter
+  check_valid_parameter(
+    continuity,
+    continuity_arg,
+    c(TRUE, FALSE),
+    "continuity"
+  )
+
+  check_valid_parameter(
+    check_timing,
+    check_timing_arg,
+    c(TRUE, FALSE),
+    "check_timing"
+  )
+
+  check_valid_parameter(
+    return_matrix,
+    return_matrix_arg,
+    c(TRUE, FALSE),
+    "return_matrix"
+  )
 
   log_message("Processing missing values ...\n")
 
@@ -577,7 +631,7 @@ scale_and_reshape = function(
 #'  * if providing both `x` and `y`, it is assumed they are both
 #'  single vectors.
 #'  * if `NA` values are present, this function does not error, but will either remove them
-#'  or return `NA`, depending on the option.
+#'  or return `NA`, depending on the option `use`.
 #'  * "na.or.complete" is not a valid option for `use`.
 #'  * A named list with matrices or data.frame is returned, with the `tau` and `pvalue` values.
 #'
@@ -595,25 +649,47 @@ kt_fast = function(
   use_arg = rlang::caller_arg(use)
   x_arg = rlang::caller_arg(x)
   y_arg = rlang::caller_arg(y)
+  use_arg = rlang::caller_arg(use)
+  alternative_arg = rlang::caller_arg(alternative)
+  continuity_arg = rlang::caller_arg(continuity)
+  return_matrix_arg = rlang::caller_arg(return_matrix)
 
-  # checking use
-  na_method = match.arg(
+  x = check_x_y(x = x, y = y, x_arg = x_arg, y_arg = y_arg)
+
+  check_valid_parameter(
     use,
+    use_arg,
     c(
       "all.obs",
       "complete.obs",
       "pairwise.complete.obs",
-      "everything",
-      "na.or.complete"
-    )
+      "everything"
+    ),
+    "use"
   )
 
-  #message(na_method)
-  # all of this top stuff can probably be wrapped in a function to parse
-  # the logic, and can borrow some of the other new helpers.
-  check_na_method(na_method)
+  # check the alternative provided
+  check_valid_parameter(
+    alternative,
+    alternative_arg,
+    c("two.sided", "less", "greater"),
+    "alternative"
+  )
 
-  x = check_x_y(x = x, y = y, x_arg = x_arg, y_arg = y_arg)
+  # check the continuity parameter
+  check_valid_parameter(
+    continuity,
+    continuity_arg,
+    c(TRUE, FALSE),
+    "continuity"
+  )
+
+  check_valid_parameter(
+    return_matrix,
+    return_matrix_arg,
+    c(TRUE, FALSE),
+    "return_matrix"
+  )
 
   na_vals = is.na(x)
   any_na = any(na_vals)
@@ -632,13 +708,13 @@ kt_fast = function(
   )
 
   do_computation = TRUE
-  if (na_method %in% c("everything", "all.obs")) {
+  if (use %in% c("everything", "all.obs")) {
     if (any_na) {
       do_computation = FALSE
     }
   }
 
-  if (na_method %in% c("complete.obs", "pariwise.complete.obs")) {
+  if (use %in% c("complete.obs", "pariwise.complete.obs")) {
     if (sum_nona == 0) {
       do_computation = FALSE
     } else {
@@ -665,7 +741,7 @@ kt_fast = function(
       split_comparisons,
       kt_split,
       x,
-      na_method,
+      use,
       do_log_memory
     )
     t2 = Sys.time()
