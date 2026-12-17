@@ -56,6 +56,10 @@ test_that("basic kendall-tau matches base R", {
   x[2] = NA
   expect_equal(ici_kt(x, y)[[4]], (1 - (1 / 9)))
   expect_equal(ici_kt(x, y, perspective = "global")[[4]], 0.8)
+
+  x = c(1, 2, 3)
+  y = seq_len(6)
+  expect_error(ici_kt(x, y), "Lengths of `x` and `y` don't match!")
 })
 
 test_that("discordant pair counts beyond the integer range are correct", {

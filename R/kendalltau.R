@@ -46,7 +46,7 @@ ici_kt = function(
   continuity_arg = rlang::caller_arg(continuity)
   output_arg = rlang::caller_arg(output)
 
-  check_x_y_match_length(x, y, x_arg, y_arg)
+  check_x_y(x, y, x_arg, y_arg)
 
   # check the perspective provided
   check_valid_parameter(

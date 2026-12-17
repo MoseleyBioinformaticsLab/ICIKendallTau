@@ -82,7 +82,11 @@ check_if_numeric = function(
   arg = rlang::caller_arg(data_matrix),
   call = rlang::caller_env()
 ) {
-  if (!(is.double(data_matrix) || is.integer(data_matrix))) {
+  if (
+    !(is.double(data_matrix) ||
+      is.integer(data_matrix) ||
+      is.logical(data_matrix))
+  ) {
     cli::cli_abort(
       message = c(
         '{.arg {arg}} must be a numeric type.',
@@ -220,6 +224,26 @@ check_x_y = function(
 
     y = transform_to_matrix(y, y_arg, x_call)
     check_if_numeric(y, y_arg, x_call)
+
+    get_length_or_rows = function(in_matrix) {
+      in_dim = dim(in_matrix)
+      if (is.null(in_dim)) {
+        return(length(in_matrix))
+      } else {
+        return(nrow(in_matrix))
+      }
+    }
+    len_x = get_length_or_rows(x)
+    len_y = get_length_or_rows(y)
+
+    if (len_x != len_y) {
+      cli::cli_abort(
+        message = c(
+          "Lengths of {.arg {x_arg}} and {.arg {y_arg}} don't match!",
+          'x' = "{.code length({x_arg})} = {len_x} and {.code length({y_arg})} = {len_y}."
+        )
+      )
+    }
 
     x = cbind(x, y)
     colnames(x) = make.names(c(x_arg, y_arg), unique = TRUE)
