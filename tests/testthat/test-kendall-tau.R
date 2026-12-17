@@ -446,3 +446,17 @@ test_that("incorrect parameters cause errors", {
     "is not a valid value for the parameter"
   )
 })
+
+test_that("missing values rank below observations at any scale", {
+  x = c(NA, 1, 2, NA, 3, 4, NA)
+  y = c(NA, 2, 1, 3, 4, 6, 5)
+
+  expect_equal(
+    ici_kt(x * 1e16, y, perspective = "global"),
+    ici_kt(x, y, perspective = "global")
+  )
+  expect_equal(
+    ici_kt(x * 1e16, y, perspective = "local"),
+    ici_kt(x, y, perspective = "local")
+  )
+})

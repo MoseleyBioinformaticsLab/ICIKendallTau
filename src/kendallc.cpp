@@ -178,8 +178,8 @@ NumericVector ici_kt_internal(NumericVector x, NumericVector y, String perspecti
   missingness = sum(either_na);
   completeness = 1 - (missingness / either_na_length);
   
-  double min_x = min(na_omit(x2)) - 0.1;
-  double min_y = min(na_omit(y2)) - 0.1;
+  double min_x = R_NegInf;
+  double min_y = R_NegInf;
   //Rprintf("min_x: %f\n", min_x);
   
   x2[is_na(x)] = min_x;
