@@ -53,3 +53,11 @@ test_that("reshaping works properly", {
     long_df_2_cor_matrix(cor_df_short)
   )
 })
+
+test_that("incomplete long data.frames translate properly", {
+  long_df = data.frame(s1 = c("x", "y"), s2 = c("y", "x"), cor = c(0.2, 0.3))
+
+  sq_mat = long_df_2_cor_matrix(long_df, is_square = TRUE)
+  not_sq_mat = long_df_2_cor_matrix(long_df, is_square = FALSE)
+  expect_equal(sq_mat, not_sq_mat)
+})

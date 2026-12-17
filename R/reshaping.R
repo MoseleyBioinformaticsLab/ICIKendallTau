@@ -61,13 +61,33 @@ long_df_2_cor_matrix = function(long_df, is_square = TRUE) {
     ncol = nlevels(s2_factors),
     dimnames = list(levels(s1_factors), levels(s2_factors))
   )
+  single_dir_combs = cbind(long_df[["s1"]], long_df[["s2"]])
   cor_matrix[cbind(long_df[["s1"]], long_df[["s2"]])] = long_df[["cor"]]
 
   # if the number of rows aren't equal, then we only have one half of
   # the matrix, and we need to grab the rest.
   # Otherwise, we assume we have all of the matrix, and we are good.
   if ((nrow(long_df) != (nrow(cor_matrix) * ncol(cor_matrix))) && (is_square)) {
-    cor_matrix[cbind(long_df[["s2"]], long_df[["s1"]])] = long_df[["cor"]]
+    other_dir_combs = cbind(long_df[["s2"]], long_df[["s1"]])
+    # this is a check that we only grab those
+    # combinations that haven't already been
+    # been put in the matrix
+    single_dir_names = paste0(
+      single_dir_combs[, 1],
+      ".",
+      single_dir_combs[, 2]
+    )
+    other_dir_names = paste0(
+      other_dir_combs[, 1],
+      ".",
+      other_dir_combs[, 2]
+    )
+    keep_other = !(other_dir_names %in% single_dir_names)
+    if (sum(keep_other) > 0) {
+      cor_matrix[other_dir_combs[keep_other, , drop = FALSE]] = long_df[[
+        "cor"
+      ]][keep_other]
+    }
   }
 
   return(cor_matrix)
