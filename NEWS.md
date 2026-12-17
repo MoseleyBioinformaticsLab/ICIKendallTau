@@ -1,3 +1,7 @@
+# ICIKendallTau 1.3.0
+
+- Fixes for moset of the bugs submitted by (alexanderalsalihi)[https://github.com/alexanderalsalihi]. As many of these fixes touch the definition of how the tests behave, and therefore may change the returned values (to now be more correct), we are bumping the version.
+
 # ICIKendallTau 1.2.10
 
 - Added the number of non-missing values used to calculate correlation in data.frame output of `cor_fast`.

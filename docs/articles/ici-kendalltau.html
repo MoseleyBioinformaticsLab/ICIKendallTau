@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Information-Content-Informed Kendall Tau Correlation • ICIKendallTau</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Information-Content-Informed Kendall Tau Correlation">
 </head>
@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ICIKendallTau</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.21</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -97,7 +97,7 @@ the detection limit.</li>
 Tau Correlation coefficient</a> calculates correlation based on the
 number of concordant and discordant pairs:</p>
 <ul>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><msub><mi>s</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>a</mi><mi>n</mi><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><msub><mi>s</mi><mrow><mi>d</mi><mi>i</mi><mi>s</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>a</mi><mi>n</mi><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau = \frac{ | pairs_{concordant}  | - | pairs_{discordant}  |}{\binom{n}{2}}</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><msub><mi>s</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>a</mi><mi>n</mi><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><msub><mi>s</mi><mrow><mi>d</mi><mi>i</mi><mi>s</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>a</mi><mi>n</mi><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau = \frac{ | pairs_{concordant}  | - | pairs_{discordant}  |}{\binom{n}{2}}</annotation></semantics></math></li>
 <li>A pair are two x-y data points.</li>
 <li>A concordant pair has the following classical definition:
 <ul>
@@ -245,7 +245,7 @@ discordant pair tests.</li>
 <p>The base Kendall tau correlation must be adjusted to handle tied
 values, ie. the <a href="https://en.wikipedia.org/wiki/Kendall_rank_correlation_coefficient#Accounting_for_ties" class="external-link">tau-b</a>
 version of the equation.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><msub><mi>s</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>a</mi><mi>n</mi><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><msub><mi>s</mi><mrow><mi>d</mi><mi>i</mi><mi>s</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>a</mi><mi>n</mi><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><msqrt><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mn>0</mn></msub><mo>−</mo><msub><mi>n</mi><mrow><mi>x</mi><mi>t</mi><mi>i</mi><mi>e</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mn>0</mn></msub><mo>−</mo><msub><mi>n</mi><mrow><mi>y</mi><mi>t</mi><mi>i</mi><mi>e</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\tau = \frac{ | pairs_{concordant}  | -  | pairs_{discordant}  |}{\sqrt{ ( n_0 - n_{xtie}  )  ( n_0 - n_{ytie}  )}} </annotation></semantics></math>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><msub><mi>s</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>a</mi><mi>n</mi><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>p</mi><mi>a</mi><mi>i</mi><mi>r</mi><msub><mi>s</mi><mrow><mi>d</mi><mi>i</mi><mi>s</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>a</mi><mi>n</mi><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo></mrow><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mn>0</mn></msub><mo>−</mo><msub><mi>n</mi><mrow><mi>x</mi><mi>t</mi><mi>i</mi><mi>e</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mn>0</mn></msub><mo>−</mo><msub><mi>n</mi><mrow><mi>y</mi><mi>t</mi><mi>i</mi><mi>e</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\tau = \frac{ | pairs_{concordant}  | -  | pairs_{discordant}  |}{\sqrt{ ( n_0 - n_{xtie}  )  ( n_0 - n_{ytie}  )}} </annotation></semantics></math>
 where:</p>
 <ul>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">n_0 = \frac{n \left ( n - 1 \right )}{2}</annotation></semantics></math></li>
@@ -312,7 +312,7 @@ correlation between X and Y vectors.
 <li>Rows are features, columns are samples.</li>
 <li>Implicitly parallel, but have to call:
 <ul>
-<li><code><a href="https://github.com/DavisVaughan/furrr" class="external-link">library(furrr)</a></code></li>
+<li><code><a href="https://github.com/futureverse/furrr" class="external-link">library(furrr)</a></code></li>
 <li><code>plan(multiprocess)</code></li>
 </ul>
 </li>
@@ -351,13 +351,13 @@ use the double merge-sort algorithm, translating {scipy::
 <span>  <span class="fu"><a href="../reference/ici_kt.html">ici_kt</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="st">"global"</span><span class="op">)</span>,</span>
 <span>  times <span class="op">=</span> <span class="fl">5</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;                           expr       min        lq       mean    median</span></span>
-<span><span class="co">#&gt;  cor(x, y, method = "kendall") 12559.922 12888.804 13930.3606 13824.073</span></span>
-<span><span class="co">#&gt;         ici_kt(x, y, "global")   356.926   398.038   665.3428   399.565</span></span>
+<span><span class="co">#&gt; Unit: milliseconds</span></span>
+<span><span class="co">#&gt;                           expr       min        lq      mean    median</span></span>
+<span><span class="co">#&gt;  cor(x, y, method = "kendall") 14.906904 14.929553 15.913471 14.966316</span></span>
+<span><span class="co">#&gt;         ici_kt(x, y, "global")  2.579005  2.983746  3.777726  3.071892</span></span>
 <span><span class="co">#&gt;         uq       max neval</span></span>
-<span><span class="co">#&gt;  14130.944 16248.060     5</span></span>
-<span><span class="co">#&gt;    700.226  1471.959     5</span></span></code></pre></div>
+<span><span class="co">#&gt;  15.516466 19.248117     5</span></span>
+<span><span class="co">#&gt;   3.138976  7.115013     5</span></span></code></pre></div>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="../reference/ici_kt.html">ici_kt</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="st">"global"</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, method <span class="op">=</span> <span class="st">"kendall"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
@@ -393,7 +393,7 @@ it out.</p>
 also possible to split up the a set of matrix comparisons across compute
 resources for any multiprocessing engine registered with {future}.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/DavisVaughan/furrr" class="external-link">furrr</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/futureverse/furrr" class="external-link">furrr</a></span><span class="op">)</span></span>
 <span><span class="fu">future</span><span class="fu">::</span><span class="fu"><a href="https://future.futureverse.org/reference/plan.html" class="external-link">plan</a></span><span class="op">(</span><span class="va">multicore</span>, workers <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="va">r_2</span> <span class="op">=</span> <span class="fu"><a href="../reference/ici_kendalltau.html">ici_kendalltau</a></span><span class="op">(</span><span class="va">matrix_1</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -413,13 +413,13 @@ keep the <code>data.frame</code> output, add the argument
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">r_3</span> <span class="op">=</span> <span class="fu"><a href="../reference/ici_kendalltau.html">ici_kendalltau</a></span><span class="op">(</span><span class="va">matrix_1</span>, return_matrix <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">r_3</span><span class="op">$</span><span class="va">cor</span></span>
-<span><span class="co">#&gt;   s1 s2 core       raw pvalue    taumax completeness       cor</span></span>
-<span><span class="co">#&gt; 1 s1 s2    1 0.8049209      0 1.0000000        1.000 0.8049209</span></span>
-<span><span class="co">#&gt; 2 s1 s3    1 0.9907488      0 0.9998949        0.985 0.9907488</span></span>
-<span><span class="co">#&gt; 3 s2 s3    1 0.7956652      0 0.9998949        0.985 0.7956652</span></span>
-<span><span class="co">#&gt; 4 s1 s1    0 1.0000000      0 1.0000000        1.000 1.0000000</span></span>
-<span><span class="co">#&gt; 5 s2 s2    0 1.0000000      0 1.0000000        1.000 1.0000000</span></span>
-<span><span class="co">#&gt; 6 s3 s3    0 0.9850000      0 1.0000000        0.985 0.9850000</span></span></code></pre></div>
+<span><span class="co">#&gt;   s1 s2 core       raw        pvalue    taumax completeness       cor</span></span>
+<span><span class="co">#&gt; 1 s1 s2    1 0.8049209 7.499482e-318 1.0000000        1.000 0.8049209</span></span>
+<span><span class="co">#&gt; 2 s1 s3    1 0.9907488  0.000000e+00 0.9998949        0.985 0.9907488</span></span>
+<span><span class="co">#&gt; 3 s2 s3    1 0.7956652 1.434164e-310 0.9998949        0.985 0.7956652</span></span>
+<span><span class="co">#&gt; 4 s1 s1    0 1.0000000  0.000000e+00 1.0000000        1.000 1.0000000</span></span>
+<span><span class="co">#&gt; 5 s2 s2    0 1.0000000  0.000000e+00 1.0000000        1.000 1.0000000</span></span>
+<span><span class="co">#&gt; 6 s3 s3    0 0.9850000  0.000000e+00 1.0000000        0.985 0.9850000</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="logging">Logging<a class="anchor" aria-label="anchor" href="#logging"></a>
@@ -446,11 +446,11 @@ if you want to turn them off, you can do:</p>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Robert M Flight, Hunter NB Moseley.</p>
+  <p>Developed by Robert M Flight, Alexander Alsalihi, Hunter NB Moseley.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.1.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>
