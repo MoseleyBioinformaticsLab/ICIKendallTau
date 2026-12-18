@@ -1,55 +1,55 @@
-INFO [2026-12-17 10:59:39] Processing missing values ...
-INFO [2026-12-17 10:59:39] Figuring out comparisons to do ...
-INFO [2026-12-17 10:59:39] Splitting up across compute ...
-INFO [2026-12-17 10:59:39] Running correlations ...
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321728 kB, Active: 10048016 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321728 kB, Active: 10048016 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321788 kB, Active: 10048044 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321728 kB, Active: 10048044 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321728 kB, Active: 10048044 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321728 kB, Active: 10048044 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321728 kB, Active: 10048044 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321728 kB, Active: 10048064 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321728 kB, Active: 10048064 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321732 kB, Active: 10048052 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321732 kB, Active: 10048052 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11321732 kB, Active: 10048052 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11323776 kB, Active: 10045424 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11323776 kB, Active: 10045424 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11323776 kB, Active: 10045716 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11323776 kB, Active: 10046132 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319680 kB, Active: 10046140 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319680 kB, Active: 10046140 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319680 kB, Active: 10046148 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319680 kB, Active: 10045684 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319440 kB, Active: 10045684 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319440 kB, Active: 10045988 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319440 kB, Active: 10045988 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319440 kB, Active: 10045988 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319440 kB, Active: 10046000 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319440 kB, Active: 10046304 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319732 kB, Active: 10046320 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319732 kB, Active: 10046320 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319732 kB, Active: 10046612 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319732 kB, Active: 10046644 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319732 kB, Active: 10046644 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319732 kB, Active: 10046644 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11319732 kB, Active: 10046644 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11320040 kB, Active: 10046644 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:40] Memory: Total: 32534432 kB, Available: 11320044 kB, Active: 10046508 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11320044 kB, Active: 10046452 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11320044 kB, Active: 10046452 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11320044 kB, Active: 10046452 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11319388 kB, Active: 10046388 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11319388 kB, Active: 10045876 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11319388 kB, Active: 10045876 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11319412 kB, Active: 10045916 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11319412 kB, Active: 10045916 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11319412 kB, Active: 10045920 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11319412 kB, Active: 10045920 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11319412 kB, Active: 10045996 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11319412 kB, Active: 10045996 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11319412 kB, Active: 10045996 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Memory: Total: 32534432 kB, Available: 11319412 kB, Active: 10045948 kB, SwapTotal: 33160692 kB, SwapFree: 26164908 kB
-INFO [2026-12-17 10:59:41] Recombining results ...
-INFO [2026-12-17 10:59:41] Generating the output matrix ...
+INFO [2026-12-18 15:10:56] Processing missing values ...
+INFO [2026-12-18 15:10:56] Figuring out comparisons to do ...
+INFO [2026-12-18 15:10:56] Splitting up across compute ...
+INFO [2026-12-18 15:10:56] Running correlations ...
+INFO [2026-12-18 15:10:56] Memory: Total: 32534432 kB, Available: 10088036 kB, Active: 14455544 kB, SwapTotal: 33160692 kB, SwapFree: 22567920 kB
+INFO [2026-12-18 15:10:56] Memory: Total: 32534432 kB, Available: 10088036 kB, Active: 14453936 kB, SwapTotal: 33160692 kB, SwapFree: 22567920 kB
+INFO [2026-12-18 15:10:56] Memory: Total: 32534432 kB, Available: 10088036 kB, Active: 14451060 kB, SwapTotal: 33160692 kB, SwapFree: 22567920 kB
+INFO [2026-12-18 15:10:56] Memory: Total: 32534432 kB, Available: 10088036 kB, Active: 14450796 kB, SwapTotal: 33160692 kB, SwapFree: 22567920 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10088044 kB, Active: 14450780 kB, SwapTotal: 33160692 kB, SwapFree: 22567920 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10088044 kB, Active: 14450876 kB, SwapTotal: 33160692 kB, SwapFree: 22567920 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10100592 kB, Active: 14450828 kB, SwapTotal: 33160692 kB, SwapFree: 22567920 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10100592 kB, Active: 14450588 kB, SwapTotal: 33160692 kB, SwapFree: 22567928 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10100340 kB, Active: 14450636 kB, SwapTotal: 33160692 kB, SwapFree: 22567928 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10100340 kB, Active: 14450744 kB, SwapTotal: 33160692 kB, SwapFree: 22567928 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10100340 kB, Active: 14450676 kB, SwapTotal: 33160692 kB, SwapFree: 22567928 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10100340 kB, Active: 14450784 kB, SwapTotal: 33160692 kB, SwapFree: 22567932 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10100084 kB, Active: 14450708 kB, SwapTotal: 33160692 kB, SwapFree: 22567936 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10100084 kB, Active: 14450116 kB, SwapTotal: 33160692 kB, SwapFree: 22567936 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10099320 kB, Active: 14450708 kB, SwapTotal: 33160692 kB, SwapFree: 22567936 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10103176 kB, Active: 14450428 kB, SwapTotal: 33160692 kB, SwapFree: 22567936 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10103176 kB, Active: 14450440 kB, SwapTotal: 33160692 kB, SwapFree: 22567936 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10099256 kB, Active: 14450732 kB, SwapTotal: 33160692 kB, SwapFree: 22567936 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10099256 kB, Active: 14451548 kB, SwapTotal: 33160692 kB, SwapFree: 22567940 kB
+INFO [2026-12-18 15:10:57] Memory: Total: 32534432 kB, Available: 10099256 kB, Active: 14452088 kB, SwapTotal: 33160692 kB, SwapFree: 22567944 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10095160 kB, Active: 14451960 kB, SwapTotal: 33160692 kB, SwapFree: 22567944 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10095160 kB, Active: 14452020 kB, SwapTotal: 33160692 kB, SwapFree: 22567948 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10095160 kB, Active: 14452112 kB, SwapTotal: 33160692 kB, SwapFree: 22567952 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10095176 kB, Active: 14452640 kB, SwapTotal: 33160692 kB, SwapFree: 22567952 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10095176 kB, Active: 14452784 kB, SwapTotal: 33160692 kB, SwapFree: 22567952 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094920 kB, Active: 14452940 kB, SwapTotal: 33160692 kB, SwapFree: 22567952 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094920 kB, Active: 14452940 kB, SwapTotal: 33160692 kB, SwapFree: 22567952 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094920 kB, Active: 14453452 kB, SwapTotal: 33160692 kB, SwapFree: 22567952 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094920 kB, Active: 14453512 kB, SwapTotal: 33160692 kB, SwapFree: 22567952 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094920 kB, Active: 14453556 kB, SwapTotal: 33160692 kB, SwapFree: 22567952 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094924 kB, Active: 14454076 kB, SwapTotal: 33160692 kB, SwapFree: 22567956 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094924 kB, Active: 14454044 kB, SwapTotal: 33160692 kB, SwapFree: 22567956 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094924 kB, Active: 14454040 kB, SwapTotal: 33160692 kB, SwapFree: 22567960 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094924 kB, Active: 14454484 kB, SwapTotal: 33160692 kB, SwapFree: 22567968 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094924 kB, Active: 14454904 kB, SwapTotal: 33160692 kB, SwapFree: 22567968 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094924 kB, Active: 14453924 kB, SwapTotal: 33160692 kB, SwapFree: 22567972 kB
+INFO [2026-12-18 15:10:58] Memory: Total: 32534432 kB, Available: 10094924 kB, Active: 14454016 kB, SwapTotal: 33160692 kB, SwapFree: 22567972 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10094924 kB, Active: 14453844 kB, SwapTotal: 33160692 kB, SwapFree: 22567972 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10094924 kB, Active: 14451912 kB, SwapTotal: 33160692 kB, SwapFree: 22567972 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10097484 kB, Active: 14451920 kB, SwapTotal: 33160692 kB, SwapFree: 22567972 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10097484 kB, Active: 14451920 kB, SwapTotal: 33160692 kB, SwapFree: 22567972 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10097168 kB, Active: 14450860 kB, SwapTotal: 33160692 kB, SwapFree: 22567972 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10096656 kB, Active: 14452612 kB, SwapTotal: 33160692 kB, SwapFree: 22567972 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10096656 kB, Active: 14451604 kB, SwapTotal: 33160692 kB, SwapFree: 22567972 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10096656 kB, Active: 14451668 kB, SwapTotal: 33160692 kB, SwapFree: 22567972 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10096660 kB, Active: 14451800 kB, SwapTotal: 33160692 kB, SwapFree: 22567972 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10096656 kB, Active: 14452116 kB, SwapTotal: 33160692 kB, SwapFree: 22567976 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10096656 kB, Active: 14451244 kB, SwapTotal: 33160692 kB, SwapFree: 22567976 kB
+INFO [2026-12-18 15:10:59] Memory: Total: 32534432 kB, Available: 10096664 kB, Active: 14451508 kB, SwapTotal: 33160692 kB, SwapFree: 22567976 kB
+INFO [2026-12-18 15:10:59] Recombining results ...
+INFO [2026-12-18 15:10:59] Generating the output matrix ...

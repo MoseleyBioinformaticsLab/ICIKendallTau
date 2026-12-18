@@ -41,6 +41,17 @@ check_if_colnames_null_orunique = function(
     )
   }
 
+  has_dash = grep("\\-", colnames(data_matrix), value = TRUE)
+  if (length(has_dash) > 0) {
+    cli::cli_abort(
+      message = c(
+        'Colnames of {.arg {arg}} cannot contain a dash ("-").',
+        'x' = 'Currently, these column names were found with dashes: {has_dash}'
+      ),
+      call = call
+    )
+  }
+
   n_unique_colnames = length(unique(colnames(data_matrix)))
   n_colnames = length(colnames(data_matrix))
 
@@ -51,7 +62,8 @@ check_if_colnames_null_orunique = function(
         'x' = 'Currently, {.code length(unique(colnames({arg}))} returns \\
                   {n_unique_colnames}, and {.code length(colnames{arg})} returns \\
                   {n_colnames}.'
-      )
+      ),
+      call = call
     )
   }
 }

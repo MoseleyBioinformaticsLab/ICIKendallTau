@@ -464,3 +464,10 @@ test_that("missing values rank below observations at any scale", {
     ici_kt(x, y, perspective = "local")
   )
 })
+
+test_that("dashes in column names cause an error", {
+  x = matrix(rnorm(20), nrow = 10, ncol = 2)
+  colnames(x) = c("x-1", "x-2")
+
+  expect_error(ici_kendalltau(x), "Colnames of `x` cannot contain")
+})
