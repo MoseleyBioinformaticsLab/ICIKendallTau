@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ICIKendallTau</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -352,12 +352,12 @@ use the double merge-sort algorithm, translating {scipy::
 <span>  times <span class="op">=</span> <span class="fl">5</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
-<span><span class="co">#&gt;                           expr       min        lq      mean    median</span></span>
-<span><span class="co">#&gt;  cor(x, y, method = "kendall") 14.906904 14.929553 15.913471 14.966316</span></span>
-<span><span class="co">#&gt;         ici_kt(x, y, "global")  2.579005  2.983746  3.777726  3.071892</span></span>
-<span><span class="co">#&gt;         uq       max neval</span></span>
-<span><span class="co">#&gt;  15.516466 19.248117     5</span></span>
-<span><span class="co">#&gt;   3.138976  7.115013     5</span></span></code></pre></div>
+<span><span class="co">#&gt;                           expr       min        lq     mean   median       uq</span></span>
+<span><span class="co">#&gt;  cor(x, y, method = "kendall") 33.226688 34.295883 37.08293 35.34054 41.25770</span></span>
+<span><span class="co">#&gt;         ici_kt(x, y, "global")  7.034467  7.638423 12.54295 11.03449 13.66905</span></span>
+<span><span class="co">#&gt;       max neval</span></span>
+<span><span class="co">#&gt;  41.29386     5</span></span>
+<span><span class="co">#&gt;  23.33833     5</span></span></code></pre></div>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="../reference/ici_kt.html">ici_kt</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="st">"global"</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, method <span class="op">=</span> <span class="st">"kendall"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>

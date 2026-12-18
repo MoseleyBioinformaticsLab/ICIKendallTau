@@ -1,5 +1,12 @@
 # Changelog
 
+## ICIKendallTau 1.3.1
+
+- Adds a check for dashes in the column names of the matrix when using
+  to `ici_kendalltau`, and errors if they are present as a way to keep
+  [\#37](https://github.com/MoseleyBioinformaticsLab/ICIKendallTau/issues/37)
+  from being an issue until we code up an actual solution.
+
 ## ICIKendallTau 1.3.0
 
 - Fixes for moset of the bugs submitted by

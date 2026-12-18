@@ -165,12 +165,12 @@ microbenchmark(
   times = 5
 )
 #> Unit: milliseconds
-#>                           expr       min        lq      mean    median
-#>  cor(x, y, method = "kendall") 14.906904 14.929553 15.913471 14.966316
-#>         ici_kt(x, y, "global")  2.579005  2.983746  3.777726  3.071892
-#>         uq       max neval
-#>  15.516466 19.248117     5
-#>   3.138976  7.115013     5
+#>                           expr       min        lq     mean   median       uq
+#>  cor(x, y, method = "kendall") 33.226688 34.295883 37.08293 35.34054 41.25770
+#>         ici_kt(x, y, "global")  7.034467  7.638423 12.54295 11.03449 13.66905
+#>       max neval
+#>  41.29386     5
+#>  23.33833     5
 ```
 
 ``` r
